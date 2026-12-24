@@ -1,0 +1,157 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <FontFamily x:Key="AnaFontAilesi">Segoe UI</FontFamily>
+    <CornerRadius x:Key="DinamikKartKose">10</CornerRadius>
+    <CornerRadius x:Key="DinamikButonKose">7</CornerRadius>
+    <sys:Double x:Key="SoruMetinBoyutu">20</sys:Double>
+    <sys:Double x:Key="SecenekMetinBoyutu">16</sys:Double>
+    <sys:Double x:Key="ProjeksiyonSoruBoyutu">28</sys:Double>
+    <sys:Double x:Key="ProjeksiyonTakimBoyutu">22</sys:Double>
+    <sys:Double x:Key="ProjeksiyonTabloBoyutu">15</sys:Double>
+    <sys:Double x:Key="IcerikMaksGenislik">880</sys:Double>
+    <Thickness x:Key="ElemanAltBosluk">0,0,0,12</Thickness>
+
+    <Color x:Key="ArkaPlanRenk">#F8FAFC</Color>
+    <Color x:Key="KartRenk">#FFFFFF</Color>
+    <Color x:Key="KenarlikRenk">#E2E8F0</Color>
+    <Color x:Key="KoyuMetinRenk">#1E293B</Color>
+    <Color x:Key="IkincilMetinRenk">#64748B</Color>
+    <Color x:Key="ImzaMetinRenk">#94A3B8</Color>
+    <Color x:Key="ZeytinYesilRenk">#2E6F40</Color>
+    <Color x:Key="ZeytinYesilKoyuRenk">#235732</Color>
+    <Color x:Key="LacivertRenk">#1E293B</Color>
+    <Color x:Key="LacivertHoverRenk">#334155</Color>
+    <Color x:Key="KirmiziRenk">#DC2626</Color>
+
+    <SolidColorBrush x:Key="ArkaPlanFirca" Color="{StaticResource ArkaPlanRenk}" />
+    <SolidColorBrush x:Key="KartFirca" Color="{StaticResource KartRenk}" />
+    <SolidColorBrush x:Key="KenarlikFirca" Color="{StaticResource KenarlikRenk}" />
+    <SolidColorBrush x:Key="KoyuMetinFirca" Color="{StaticResource KoyuMetinRenk}" />
+    <SolidColorBrush x:Key="IkincilMetinFirca" Color="{StaticResource IkincilMetinRenk}" />
+    <SolidColorBrush x:Key="ImzaMetinFirca" Color="{StaticResource ImzaMetinRenk}" />
+    <SolidColorBrush x:Key="ZeytinYesilFirca" Color="{StaticResource ZeytinYesilRenk}" />
+    <SolidColorBrush x:Key="ZeytinYesilKoyuFirca" Color="{StaticResource ZeytinYesilKoyuRenk}" />
+    <SolidColorBrush x:Key="ZeytinYesilAcikFirca" Color="#ECFDF5" />
+    <SolidColorBrush x:Key="LacivertFirca" Color="{StaticResource LacivertRenk}" />
+    <SolidColorBrush x:Key="LacivertHoverFirca" Color="{StaticResource LacivertHoverRenk}" />
+    <SolidColorBrush x:Key="KirmiziFirca" Color="{StaticResource KirmiziRenk}" />
+
+    <SolidColorBrush x:Key="RozetCevapVerdiFirca" Color="#2563EB" />
+    <SolidColorBrush x:Key="RozetDogruFirca" Color="#16A34A" />
+    <SolidColorBrush x:Key="RozetYanlisFirca" Color="#DC2626" />
+    <SolidColorBrush x:Key="RozetBosFirca" Color="#64748B" />
+
+    <Style x:Key="KartStili" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource KartFirca}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource KenarlikFirca}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{DynamicResource DinamikKartKose}" />
+        <Setter Property="Padding" Value="18" />
+    </Style>
+
+    <Style x:Key="AnaButonStili" TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource ZeytinYesilFirca}" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontFamily" Value="{DynamicResource AnaFontAilesi}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Padding" Value="16,10" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource DinamikButonKose}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ZeytinYesilKoyuFirca}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.5" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="LacivertButonStili" TargetType="Button" BasedOn="{StaticResource AnaButonStili}">
+        <Setter Property="Background" Value="{DynamicResource LacivertFirca}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource DinamikButonKose}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource LacivertHoverFirca}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.5" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="IkincilButonStili" TargetType="Button">
+        <Setter Property="Background" Value="White" />
+        <Setter Property="Foreground" Value="{DynamicResource KoyuMetinFirca}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource KenarlikFirca}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FontFamily" Value="{DynamicResource AnaFontAilesi}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Padding" Value="14,9" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource DinamikButonKose}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="#F1F5F9" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.5" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="GirisKutusuStili" TargetType="TextBox">
+        <Setter Property="Background" Value="#F8FAFC" />
+        <Setter Property="Foreground" Value="{DynamicResource KoyuMetinFirca}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource KenarlikFirca}" />
+        <Setter Property="FontFamily" Value="{DynamicResource AnaFontAilesi}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="10,8" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource DinamikButonKose}">
+                        <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource ZeytinYesilFirca}" />
+                            <Setter TargetName="Bd" Property="Background" Value="White" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

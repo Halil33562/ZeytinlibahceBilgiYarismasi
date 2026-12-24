@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Istemci/Istemci.csproj" />
+  <Project Path="Ortak/Ortak.csproj" />
+  <Project Path="Sunucu/Sunucu.csproj" />
+</Solution>

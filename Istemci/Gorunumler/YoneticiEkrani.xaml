@@ -1,0 +1,506 @@
+<UserControl x:Class="Istemci.Gorunumler.YoneticiEkrani"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource ArkaPlanFirca}"
+             FontFamily="{DynamicResource AnaFontAilesi}">
+    <TabControl SelectedIndex="{Binding AktifSekmeIndex}" Margin="16,10,16,6" Background="Transparent" BorderThickness="0">
+
+        <!-- 1. SEKME: SORU YÖNETİMİ (SADE VE NET) -->
+        <TabItem Header="1. Soruları Hazırla" Padding="16,9" FontSize="13.5" FontWeight="SemiBold">
+            <Grid Margin="0,12,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="440" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource KartStili}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="Soru Ekle / Düzenle" FontSize="17" FontWeight="Bold" Foreground="{DynamicResource LacivertFirca}" Margin="0,0,0,12" />
+
+                            <TextBlock Text="Soru Metni" FontSize="12.5" FontWeight="SemiBold" Margin="0,0,0,4" />
+                            <TextBox Text="{Binding FormSoruMetni, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" Height="68" TextWrapping="Wrap" Style="{StaticResource GirisKutusuStili}" Margin="0,0,0,10" />
+
+                            <TextBlock Text="Resim Ekle (İsteğe Bağlı)" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4" />
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="6" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="6" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox Grid.Column="0" Text="{Binding FormGorselYolu, TargetNullValue='Resim seçilmedi'}" IsReadOnly="True" Style="{StaticResource GirisKutusuStili}" />
+                                <Button Grid.Column="2" Content="Resim Seç" Command="{Binding GorselSecYukleCommand}" Style="{StaticResource IkincilButonStili}" />
+                                <Button Grid.Column="4" Content="Temizle" Command="{Binding GorselTemizleCommand}" Style="{StaticResource IkincilButonStili}" />
+                            </Grid>
+
+                            <TextBlock Text="A Şıkkı" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,2" />
+                            <TextBox Text="{Binding FormSecenekA, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource GirisKutusuStili}" Margin="0,0,0,6" />
+                            <TextBlock Text="B Şıkkı" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,2" />
+                            <TextBox Text="{Binding FormSecenekB, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource GirisKutusuStili}" Margin="0,0,0,6" />
+                            <TextBlock Text="C Şıkkı" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,2" />
+                            <TextBox Text="{Binding FormSecenekC, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource GirisKutusuStili}" Margin="0,0,0,6" />
+                            <TextBlock Text="D Şıkkı" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,2" />
+                            <TextBox Text="{Binding FormSecenekD, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource GirisKutusuStili}" Margin="0,0,0,6" />
+                            <TextBlock Text="E Şıkkı" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,2" />
+                            <TextBox Text="{Binding FormSecenekE, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource GirisKutusuStili}" Margin="0,0,0,10" />
+
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Doğru Şık" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,2" />
+                                    <ComboBox ItemsSource="{Binding HarfSecenekleri}" SelectedItem="{Binding FormDogruHarf}" Padding="8,7" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="Süre (sn)" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,2" />
+                                    <TextBox Text="{Binding FormSure, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource GirisKutusuStili}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="4">
+                                    <TextBlock Text="Puan" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,2" />
+                                    <TextBox Text="{Binding FormPuan, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource GirisKutusuStili}" />
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Button Grid.Column="0" Content="Soruyu Kaydet" Command="{Binding SoruKaydetCommand}" Style="{StaticResource AnaButonStili}" FontSize="14" Padding="16,11" />
+                                <Button Grid.Column="2" Content="Formu Temizle" Command="{Binding FormTemizleCommand}" Style="{StaticResource IkincilButonStili}" />
+                            </Grid>
+
+                            <Separator Margin="0,6,0,10" />
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Button Grid.Column="0" Content="Örnek Excel İndir" Command="{Binding OrnekExcelIndirCommand}" Style="{StaticResource IkincilButonStili}" />
+                                <Button Grid.Column="2" Content="Excel'den Soru Yükle" Command="{Binding ExcelTopluYukleCommand}" Style="{StaticResource LacivertButonStili}" />
+                            </Grid>
+
+                            <TextBlock Text="{Binding SoruDurumNotu}" Foreground="{DynamicResource ZeytinYesilFirca}" FontSize="12.5" FontWeight="SemiBold" Margin="0,8,0,0" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource KartStili}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0" Margin="0,0,0,12">
+                            <TextBlock Text="Eklenen Sorular Listesi" FontSize="17" FontWeight="Bold" Foreground="{DynamicResource LacivertFirca}" VerticalAlignment="Center" />
+                            <Button Content="Listeyi Yenile" Command="{Binding SorulariYenileCommand}" Style="{StaticResource IkincilButonStili}" HorizontalAlignment="Right" Padding="12,6" />
+                        </Grid>
+
+                        <ListBox Grid.Row="1" ItemsSource="{Binding Sorular}" BorderThickness="0" Background="Transparent" HorizontalContentAlignment="Stretch">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{DynamicResource KenarlikFirca}" BorderThickness="1" CornerRadius="8" Padding="14,12" Margin="0,0,0,8" Background="#F8FAFC">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding SiraNo, StringFormat='{}{0}. Soru'}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource ZeytinYesilFirca}" />
+                                                <TextBlock Text="{Binding Metin}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,3,0,5" />
+                                                <TextBlock FontSize="12" Foreground="{DynamicResource IkincilMetinFirca}">
+                                                    <Run Text="Doğru Cevap: " /><Run Text="{Binding DogruHarf}" FontWeight="Bold" />
+                                                    <Run Text="   |   Süre: " /><Run Text="{Binding SureSaniye}" /><Run Text=" sn" />
+                                                    <Run Text="   |   Puan: " /><Run Text="{Binding TemelPuan}" />
+                                                </TextBlock>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                                                <Button Content="Düzenle" Command="{Binding DataContext.SoruDuzenleCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Style="{StaticResource IkincilButonStili}" Padding="12,7" Margin="0,0,8,0" />
+                                                <Button Content="Sil" Command="{Binding DataContext.SoruSilCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Style="{StaticResource IkincilButonStili}" Foreground="{DynamicResource KirmiziFirca}" Padding="12,7" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+                </Border>
+            </Grid>
+        </TabItem>
+
+        <!-- 2. SEKME: CANLI YARIŞMA KONTROLÜ (YAŞLI HOCALAR İÇİN BÜYÜK VE BASİT) -->
+        <TabItem Header="2. Yarışmayı Başlat ve Yönet" Padding="16,9" FontSize="13.5" FontWeight="SemiBold">
+            <Grid Margin="0,12,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="14" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Style="{StaticResource KartStili}" Padding="18,16">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,14">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Background="{DynamicResource ZeytinYesilAcikFirca}" BorderBrush="{DynamicResource KenarlikFirca}" BorderThickness="1.5" CornerRadius="8" Padding="14,7" Margin="0,0,12,0">
+                                    <TextBlock Text="{Binding OdaKodu, StringFormat='ODA KODU: {0}'}" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource ZeytinYesilFirca}" />
+                                </Border>
+                                <Border Background="#F1F5F9" CornerRadius="8" Padding="14,7" Margin="0,0,12,0">
+                                    <TextBlock FontSize="15" FontWeight="Bold" Foreground="{DynamicResource LacivertFirca}" VerticalAlignment="Center">
+                                        <Run Text="İşaretleyen: " /><Run Text="{Binding CevaplayanSayisi}" /><Run Text=" / " /><Run Text="{Binding ToplamKatilimci}" /><Run Text=" Takım" />
+                                    </TextBlock>
+                                </Border>
+                                <Border Background="#F1F5F9" CornerRadius="8" Padding="14,7">
+                                    <TextBlock Text="{Binding KalanSure, StringFormat='Kalan Süre: {0} sn'}" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource LacivertFirca}" VerticalAlignment="Center" />
+                                </Border>
+                            </StackPanel>
+
+                            <Button Content="Projeksiyon Ekranını Aç (2. Ekran)"
+                                    Command="{Binding ProjeksiyonAcCommand}"
+                                    Style="{StaticResource LacivertButonStili}"
+                                    FontSize="14"
+                                    Padding="18,11"
+                                    HorizontalAlignment="Right" />
+                        </Grid>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Text="{Binding AktifSoruOzeti}" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource KoyuMetinFirca}" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding CanliBilgi}" FontSize="13" Foreground="{DynamicResource IkincilMetinFirca}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Content="Yeni Oda Aç" Command="{Binding YarismaOlusturCommand}" Style="{StaticResource IkincilButonStili}" FontSize="13.5" Padding="14,10" Margin="0,0,8,0" />
+                                <Button Content="Soruyu Başlat" Command="{Binding SoruyuBaslatCommand}" Style="{StaticResource AnaButonStili}" FontSize="14" Padding="18,10" Margin="0,0,8,0" />
+                                <Button Content="Süreyi Bitir" Command="{Binding SoruyuBitirCommand}" Style="{StaticResource IkincilButonStili}" FontSize="13.5" Padding="14,10" Margin="0,0,8,0" />
+                                <Button Content="Sonraki Soruya Geç" Command="{Binding SonrakiSoruCommand}" Style="{StaticResource AnaButonStili}" FontSize="14" Padding="18,10" Margin="0,0,8,0" />
+                                <Button Content="Yarışmayı Bitir" Command="{Binding YarismayiBitirCommand}" Style="{StaticResource IkincilButonStili}" Foreground="{DynamicResource KirmiziFirca}" FontSize="13.5" Padding="14,10" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Grid Grid.Row="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Style="{StaticResource KartStili}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="Odaya Katılan Takımlar" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource LacivertFirca}" Margin="0,0,0,10" />
+                            <ListBox Grid.Row="1" ItemsSource="{Binding Katilimcilar}" BorderThickness="0" Background="Transparent" HorizontalContentAlignment="Stretch"
+                                     VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
+                                <ListBox.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <VirtualizingStackPanel />
+                                    </ItemsPanelTemplate>
+                                </ListBox.ItemsPanel>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border BorderBrush="{DynamicResource KenarlikFirca}" BorderThickness="1" CornerRadius="7" Padding="12,9" Margin="0,0,0,6" Background="#F8FAFC">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="100" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+
+                                                <Ellipse Grid.Column="0" Width="10" Height="10" Fill="{Binding CevrimiciFirca}" VerticalAlignment="Center" Margin="2,0,10,0" />
+                                                <TextBlock Grid.Column="1" Text="{Binding TakimAdi}" FontWeight="Bold" FontSize="14.5" Foreground="{DynamicResource LacivertFirca}" VerticalAlignment="Center" />
+
+                                                <Border Grid.Column="2" Background="{Binding TurDurumFirca}" CornerRadius="5" Padding="10,4" Margin="10,0,14,0" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding TurDurumMetni}" Foreground="White" FontWeight="Bold" FontSize="12" />
+                                                </Border>
+
+                                                <TextBlock Grid.Column="3" Text="{Binding ToplamPuan, StringFormat='{}{0} Puan'}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource ZeytinYesilFirca}" VerticalAlignment="Center" />
+
+                                                <Button Grid.Column="4" Content="Odadan Çıkar" Command="{Binding DataContext.KatilimciAtCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Style="{StaticResource IkincilButonStili}" Foreground="{DynamicResource KirmiziFirca}" Padding="10,5" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Column="2" Style="{StaticResource KartStili}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Grid.Row="0" Margin="0,0,0,12">
+                                <TextBlock Text="Son Tur Şık Dağılımı" FontSize="15.5" FontWeight="Bold" Foreground="{DynamicResource LacivertFirca}" Margin="0,0,0,8" />
+                                <ItemsControl ItemsSource="{Binding SonDagilim}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border BorderBrush="{DynamicResource KenarlikFirca}" BorderThickness="1" CornerRadius="6" Padding="10,6" Margin="0,0,0,5" Background="#F8FAFC">
+                                                <Grid>
+                                                    <TextBlock Text="{Binding Harf, StringFormat='{}{0} Şıkkı'}" FontSize="13.5" FontWeight="Bold" Foreground="{DynamicResource LacivertFirca}" />
+                                                    <TextBlock Text="{Binding Adet, StringFormat='{}{0} takım'}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource ZeytinYesilFirca}" HorizontalAlignment="Right" />
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+
+                            <Grid Grid.Row="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <Grid Grid.Row="0" Margin="0,0,0,8">
+                                    <TextBlock Text="Ağdaki Bağlı Bilgisayarlar" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource LacivertFirca}" VerticalAlignment="Center" />
+                                    <Button Content="Yokla" Command="{Binding BaglantiYoklamasiYapCommand}" Style="{StaticResource IkincilButonStili}" Padding="10,4" FontSize="11.5" HorizontalAlignment="Right" />
+                                </Grid>
+                                <ListBox Grid.Row="1" ItemsSource="{Binding BagliCihazlar}" BorderThickness="1" BorderBrush="{DynamicResource KenarlikFirca}" Background="#F8FAFC" HorizontalContentAlignment="Stretch">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="4,3">
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding BilgisayarAdi}" FontWeight="Bold" FontSize="12.5" Foreground="#0F172A" />
+                                                    <TextBlock FontSize="11" Foreground="#64748B">
+                                                        <Run Text="{Binding IpAdresi}" /><Run Text=" · " /><Run Text="{Binding AktifEkran}" />
+                                                    </TextBlock>
+                                                </StackPanel>
+                                                <TextBlock Text="{Binding SonPingMs, StringFormat='{}{0} ms'}" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource ZeytinYesilFirca}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+        </TabItem>
+
+        <!-- 3. SEKME: SONUÇLAR VE RAPOR İNDİR -->
+        <TabItem Header="3. Sonuçlar ve Rapor" Padding="16,9" FontSize="13.5" FontWeight="SemiBold">
+            <Grid Margin="0,12,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="14" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Style="{StaticResource KartStili}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Background="{DynamicResource ZeytinYesilAcikFirca}" BorderBrush="{DynamicResource KenarlikFirca}" BorderThickness="1" CornerRadius="8" Padding="14">
+                                <StackPanel>
+                                    <TextBlock Text="1. TAKIM" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource ZeytinYesilFirca}" />
+                                    <TextBlock Text="{Binding BirinciText}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource LacivertFirca}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="2" Background="#F8FAFC" BorderBrush="{DynamicResource KenarlikFirca}" BorderThickness="1" CornerRadius="8" Padding="14">
+                                <StackPanel>
+                                    <TextBlock Text="2. TAKIM" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource IkincilMetinFirca}" />
+                                    <TextBlock Text="{Binding IkinciText}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource LacivertFirca}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="4" Background="#F8FAFC" BorderBrush="{DynamicResource KenarlikFirca}" BorderThickness="1" CornerRadius="8" Padding="14">
+                                <StackPanel>
+                                    <TextBlock Text="3. TAKIM" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource IkincilMetinFirca}" />
+                                    <TextBlock Text="{Binding UcuncuText}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource LacivertFirca}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+                            <Button Content="2. Pencerede Analiz Aç" Command="{Binding ProjeksiyonAcCommand}" Style="{StaticResource LacivertButonStili}" Margin="0,0,8,0" Padding="14,10" />
+                            <Button Content="Yenile" Command="{Binding AnalizYenileCommand}" Style="{StaticResource IkincilButonStili}" Margin="0,0,8,0" Padding="14,10" />
+                            <Button Content="Excel Raporu İndir" Command="{Binding ExcelRaporIndirCommand}" Style="{StaticResource AnaButonStili}" Margin="0,0,8,0" Padding="16,10" />
+                            <Button Content="JPG Sonuç Tablosu İndir" Command="{Binding JpgRaporIndirCommand}" Style="{StaticResource LacivertButonStili}" Padding="16,10" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Grid Grid.Row="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Style="{StaticResource KartStili}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="Genel Takım Sıralaması" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource LacivertFirca}" Margin="0,0,0,10" />
+                            <DataGrid Grid.Row="1" ItemsSource="{Binding Siralama}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" GridLinesVisibility="Horizontal" RowHeight="34" FontSize="13.5" BorderBrush="{DynamicResource KenarlikFirca}" BorderThickness="1">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Takım Adı" Binding="{Binding TakimAdi}" Width="*" />
+                                    <DataGridTextColumn Header="Doğru" Binding="{Binding DogruSayisi}" Width="65" />
+                                    <DataGridTextColumn Header="Yanlış" Binding="{Binding YanlisSayisi}" Width="65" />
+                                    <DataGridTextColumn Header="Boş" Binding="{Binding BosSayisi}" Width="60" />
+                                    <DataGridTextColumn Header="Puan" Binding="{Binding ToplamPuan}" Width="85" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Column="2" Style="{StaticResource KartStili}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="Soru Bazlı Başarı Oranları" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource LacivertFirca}" Margin="0,0,0,10" />
+                            <DataGrid Grid.Row="1" ItemsSource="{Binding SoruAnalizleri}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" GridLinesVisibility="Horizontal" RowHeight="34" FontSize="13.5" BorderBrush="{DynamicResource KenarlikFirca}" BorderThickness="1">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Tur" Binding="{Binding SiraNo}" Width="50" />
+                                    <DataGridTextColumn Header="Soru" Binding="{Binding Metin}" Width="*" />
+                                    <DataGridTextColumn Header="Doğru" Binding="{Binding DogruSayisi}" Width="65" />
+                                    <DataGridTextColumn Header="Başarı %" Binding="{Binding DogruYuzdesi}" Width="80" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+        </TabItem>
+
+        <!-- 4. SEKME: GÖRÜNÜM, TEMA VE YAZI BOYUTLARI (PUNTO / PT) -->
+        <TabItem Header="4. Görünüm ve Yazı Boyutu (Punto)" Padding="16,9" FontSize="13.5" FontWeight="SemiBold">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,12,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="18" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- SOL: TEMA RENGİ VE GENEL AYARLAR -->
+                    <Border Grid.Column="0" Style="{StaticResource KartStili}" Padding="22">
+                        <StackPanel>
+                            <TextBlock Text="Tema Rengi, Yazı Tipi ve Yarışma Ayarları" FontSize="17" FontWeight="Bold" Foreground="{DynamicResource LacivertFirca}" Margin="0,0,0,16" />
+
+                            <TextBlock Text="Hazır Renk Teması Seçin" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,8" />
+                            <WrapPanel Margin="0,0,0,16">
+                                <Button Content="Okul Yeşili" Command="{Binding TemaSecCommand}" CommandParameter="yesil" Background="#2E6F40" Foreground="White" FontWeight="Bold" Padding="14,9" Margin="0,0,8,8" BorderThickness="0" Cursor="Hand" />
+                                <Button Content="Kurumsal Mavi" Command="{Binding TemaSecCommand}" CommandParameter="mavi" Background="#2563EB" Foreground="White" FontWeight="Bold" Padding="14,9" Margin="0,0,8,8" BorderThickness="0" Cursor="Hand" />
+                                <Button Content="Klasik Bordo" Command="{Binding TemaSecCommand}" CommandParameter="bordo" Background="#991B1B" Foreground="White" FontWeight="Bold" Padding="14,9" Margin="0,0,8,8" BorderThickness="0" Cursor="Hand" />
+                                <Button Content="Modern Mor" Command="{Binding TemaSecCommand}" CommandParameter="mor" Background="#6D28D9" Foreground="White" FontWeight="Bold" Padding="14,9" Margin="0,0,8,8" BorderThickness="0" Cursor="Hand" />
+                                <Button Content="Kehribar" Command="{Binding TemaSecCommand}" CommandParameter="kehribar" Background="#D97706" Foreground="White" FontWeight="Bold" Padding="14,9" Margin="0,0,8,8" BorderThickness="0" Cursor="Hand" />
+                            </WrapPanel>
+
+                            <TextBlock Text="Yazı Tipi (Font)" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,5" />
+                            <ComboBox ItemsSource="{Binding FontListesi}" SelectedItem="{Binding AyarFontAilesi}" Padding="10,8" FontSize="14" Margin="0,0,0,16" />
+
+                            <TextBlock Text="Yarışma Başlığı" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,5" />
+                            <TextBox Text="{Binding AyarBaslik, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource GirisKutusuStili}" FontSize="14" Margin="0,0,0,16" />
+
+                            <Grid Margin="0,0,0,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="12" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Varsayılan Soru Süresi (sn)" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,5" />
+                                    <TextBox Text="{Binding AyarVarsayilanSure, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource GirisKutusuStili}" FontSize="14" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="Varsayılan Soru Puanı" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,5" />
+                                    <TextBox Text="{Binding AyarVarsayilanPuan, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource GirisKutusuStili}" FontSize="14" />
+                                </StackPanel>
+                            </Grid>
+
+                            <CheckBox IsChecked="{Binding AyarHizBonusu}" Content="Hızlı doğru cevap veren takımlara ek hız puanı ver" FontSize="14" Margin="0,0,0,10" />
+                            <CheckBox IsChecked="{Binding AyarCevapDegistirme}" Content="Soru süresi bitmeden yarışmacılar şık değiştirebilsin" FontSize="14" Margin="0,0,0,10" />
+                            <CheckBox IsChecked="{Binding AyarSesAktif}" Content="Başlangıç/Bitiş Zil Sesi ve Geri Sayım Gerilim Melodisi çal" FontSize="14" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- SAĞ: PUNTO (PT) VE PROJEKSİYON BOYUT AYARLARI -->
+                    <Border Grid.Column="2" Style="{StaticResource KartStili}" Padding="22">
+                        <StackPanel>
+                            <TextBlock Text="Ekran ve Projeksiyon Yazı Boyutları (Punto / pt)" FontSize="17" FontWeight="Bold" Foreground="{DynamicResource LacivertFirca}" Margin="0,0,0,16" />
+
+                            <Grid Margin="0,0,0,6">
+                                <TextBlock Text="Projeksiyon Soru Yazı Boyutu" FontSize="13.5" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding AyarProjeksiyonSoruPunto, StringFormat='{}{0:0} pt'}" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource ZeytinYesilFirca}" HorizontalAlignment="Right" />
+                            </Grid>
+                            <Slider Minimum="18" Maximum="46" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding AyarProjeksiyonSoruPunto}" Margin="0,0,0,16" />
+
+                            <Grid Margin="0,0,0,6">
+                                <TextBlock Text="Projeksiyon Takım Kartı Boyutu" FontSize="13.5" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding AyarProjeksiyonTakimPunto, StringFormat='{}{0:0} pt'}" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource ZeytinYesilFirca}" HorizontalAlignment="Right" />
+                            </Grid>
+                            <Slider Minimum="15" Maximum="38" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding AyarProjeksiyonTakimPunto}" Margin="0,0,0,16" />
+
+                            <Grid Margin="0,0,0,6">
+                                <TextBlock Text="Projeksiyon Analiz Tablosu Boyutu" FontSize="13.5" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding AyarProjeksiyonTabloPunto, StringFormat='{}{0:0} pt'}" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource ZeytinYesilFirca}" HorizontalAlignment="Right" />
+                            </Grid>
+                            <Slider Minimum="11" Maximum="26" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding AyarProjeksiyonTabloPunto}" Margin="0,0,0,16" />
+
+                            <Grid Margin="0,0,0,6">
+                                <TextBlock Text="Öğrenci Ekranı Soru Boyutu" FontSize="13.5" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding AyarSoruPunto, StringFormat='{}{0:0} pt'}" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource ZeytinYesilFirca}" HorizontalAlignment="Right" />
+                            </Grid>
+                            <Slider Minimum="14" Maximum="36" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding AyarSoruPunto}" Margin="0,0,0,16" />
+
+                            <Grid Margin="0,0,0,6">
+                                <TextBlock Text="Öğrenci Ekranı Şık Boyutu" FontSize="13.5" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding AyarSecenekPunto, StringFormat='{}{0:0} pt'}" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource ZeytinYesilFirca}" HorizontalAlignment="Right" />
+                            </Grid>
+                            <Slider Minimum="12" Maximum="28" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding AyarSecenekPunto}" Margin="0,0,0,22" />
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="10" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Button Grid.Column="0" Content="Ayarları Kaydet ve Açık Ekranlara Uygula" Command="{Binding OgretmenAyarlariniKaydetCommand}" Style="{StaticResource AnaButonStili}" FontSize="14" Padding="18,12" />
+                                <Button Grid.Column="2" Content="Varsayılan Boyutlar" Command="{Binding VarsayilanBoyutlaraDonCommand}" Style="{StaticResource IkincilButonStili}" Padding="14,12" />
+                            </Grid>
+
+                            <TextBlock Text="{Binding AyarDurumNotu}" Foreground="{DynamicResource ZeytinYesilFirca}" FontSize="13" FontWeight="SemiBold" Margin="0,12,0,0" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+</UserControl>
